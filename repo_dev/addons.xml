@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<addons>
+  <addon id="plugin.video.wltv"
+         name="World Live TV 2"
+         version="2.0.0~beta9"
+         provider-name="WLTV Group">
+    <requires>
+      <import addon="xbmc.python" version="3.0.1"/>
+      <import addon="script.module.requests" version="2.27.0"/>
+      <import addon="script.module.routing" version="0.2.0"/>
+      <import addon="script.module.inputstreamhelper" version="0.7.0"/>
+      <import addon="inputstream.adaptive" version="21.5.10" optional="true"/>
+      <import addon="pvr.iptvsimple" version="21.11.0" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+      <provides>video</provides>
+    </extension>
+    <extension point="kodi.context.item">
+      <menu id="kodi.core.main">
+        <item library="context_switch.py">
+          <label>30129</label>
+          <visible>!String.IsEmpty(ListItem.ChannelName)</visible>
+        </item>
+        <item library="context_pvr.py">
+          <label>30125</label>
+          <visible>String.Contains(ListItem.FolderPath, "switchlist")</visible>
+        </item>
+      </menu>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <platform>all</platform>
+
+      <summary lang="it_IT">Canali TV e radio gratuiti del DTT e del Web</summary>
+      <description lang="it_IT">I canali radio e tv in diretta del DTT e del Web compresi i regionali a portata di mano nella sezione TV di Kodi, la guida TV degli ultimi 7 giorni per i principali canali TV, molti canali internazionali allinterno dell'addon e, molto altro...
+      </description>
+
+      <summary lang="en_GB">Free DTT and Web TV and radio channels</summary>
+      <description lang="en_GB">Live radio and TV channels from DTT and the Web including regional ones at your fingertips in the Kodi TV section, the last 7 days TV guide for the main TV channels, many international channels within the addon and, much more...
+      </description>
+
+      <assets>
+        <icon>resources/images/wltv-logo.gif</icon>
+        <fanart>resources/images/wltv-background.png</fanart>
+        <screenshot>resources/images/screen1.png</screenshot>
+        <screenshot>resources/images/screen2.png</screenshot>
+        <screenshot>resources/images/screen3.png</screenshot>
+      </assets>
+
+      <news>
+  v2.0.0~beta9
+  - Channel lists: the list selection opens without downloading the offline copies first
+  - Channel lists: the lists composed by the user are available also when the server is offline
+  - Emergency list kept ready and renewed every day
+  - Choosing a list after a failed download tries again at once
+  - External lists (URL) and their import are hidden until they are reviewed
+  - Streams with license headers but no license address play again
+  - Free movies and TV series: plot and image of the seasons
+
+  v2.0.0~beta8
+  - Free movies and TV series: search in every source at once
+  - Free movies and TV series: a series with a single season opens its episodes at once
+  - Favourites of single episodes of Pluto TV, Rakuten TV and La7 podcasts must be added again; those of movies and series still work
+
+  v2.0.0~beta7
+  - Web requests identify themselves as a current browser version (Chrome 159)
+  - Development installs: remote debugger restored
+
+  v2.0.0~beta6
+  - Mediaset Infinity account: link it with a code or a QR in the settings, without typing the password
+  - Mediaset Infinity movies, TV series and catch-up TV need the linked account; the live channels do not
+  - Free movies and TV series: the categories are grouped in sections, with a search in a category, in a section or in every source
+
+  v2.0.0~beta5
+  - Catch-up TV: the programs of the last 7 days of La7 and La7 Cinema
+  - Free movies and TV series: new source La7, with movies, programs, documentaries and podcasts
+  - Settings: only the RaiPlay credentials are shown, the others are not used
+
+  v2.0.0~beta4
+  - New menu entry Catch-up TV: the programs of the last 7 days of the Rai and Mediaset channels, by channel and day
+  - Rai programs that do not need the RaiPlay account play without it
+
+  v2.0.0~beta3
+  - New menu entry with the free movies and TV series of Pluto TV, Rakuten TV, Mediaset Infinity and RaiPlay
+  - RaiPlay login with the account saved in the settings, with a button that checks the access
+
+  v2.0.0~beta2
+  - Addon name World Live TV 2, to tell it apart from the 1.x addon
+
+  v2.0.0~beta1
+  - New addon id plugin.video.wltv (was plugin.video.wltvhelper), new data folder
+  - Requires Kodi 21 Omega or later, Kodi 22 Piers supported
+  - First start with the default addon data: settings and lists of 1.x are not imported
+  - New settings; tokens, keys and credentials masked in every log line
+  - Plugin URLs unchanged: plugin.video.wltvhelper links of the lists point to the new addon id
+  - Fixed Skyline Webcams, Bike Channel and Gambero Rosso TV
+  - Broadcasters rewritten on a shared HTTP client with timeouts and certificate checks
+  - inputstream.adaptive properties and DRM licenses for Kodi 21 and 22
+  - Video information set with InfoTagVideo
+  - EPG and channel lists refreshed at intervals, with backoff when the server limits requests
+  - IPTV Simple reads the WLTV lists and the EPG from local files, with offline copies
+  - Hotfixes installed only after the SHA-256 check
+  - Send log: reachability check on paste.kodi.tv, user list addresses hidden
+  - Code cleanup and many fixes
+      </news>
+
+      <disclaimer></disclaimer>
+      <platform>all</platform>
+      <license>GPL-3.0-or-later</license>
+      <forum>https://t.me/worldlivetv</forum>
+      <website>https://worldlivetv.github.io/</website>
+      <source></source>
+    </extension>
+  </addon>
+  <addon id="repository.wltv.dev" name="WorldLiveTV Addon Repository dev" version="1.2.0" provider-name="WLTV-Group">
+  	<extension point="xbmc.addon.repository" name="WorldLiveTV Addon Repository">
+  		<dir>
+  			<info compressed="false">https://worldlivetv.github.io/repo_dev/addons.xml</info>
+  			<checksum>https://worldlivetv.github.io/repo_dev/addons.xml.md5</checksum>
+  			<datadir zip="true">https://worldlivetv.github.io/repo_dev/</datadir>
+  			<hashes>true</hashes>
+  		</dir>
+  	</extension>
+  	<extension point="xbmc.addon.metadata">
+  		<summary>WorldLiveTV Repository</summary>
+  		<description>The official repo of WorldLiveTV.</description>
+  		<disclaimer>WorldLiveTV is not it responsible for the use that the user makes of the addon itself.</disclaimer>
+  		<platform>all</platform>
+  		<forum>https://t.me/worldlivetv</forum>
+  		<social>https://t.me/worldlivetv</social>
+  		<website>https://worldlivetv.github.io</website>
+  		<assets>
+  			<icon>icon.png</icon>
+  		</assets>
+  	</extension>
+  </addon>
+</addons>
