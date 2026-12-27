@@ -133,4 +133,49 @@
   		</assets>
   	</extension>
   </addon>
+  <addon id="plugin.program.favourites.manager"
+         name="Favourites Manager"
+         version="2.0.0~beta1"
+         provider-name="CrAcK75">
+    <requires>
+      <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+      <provides>executable</provides>
+    </extension>
+    <extension point="kodi.context.item">
+      <menu id="kodi.core.main">
+        <item library="context.py">
+          <label>30000</label>
+          <visible>!String.IsEmpty(ListItem.FolderPath) + !ListItem.IsParentFolder + !String.StartsWith(ListItem.FolderPath,plugin://plugin.program.favourites.manager/)</visible>
+        </item>
+      </menu>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Organize your favourites in folders</summary>
+      <summary lang="it_IT">Organizza i preferiti in cartelle</summary>
+      <description lang="en_GB">Keep your favourites in folders and subfolders instead of a single long list. Every folder and favourite can have its own icon, background, colour and description, and every folder can be used as a widget of the skin. What you add from an add-on goes into the section of that add-on. Hide what you do not need, restore what you delete by mistake, back up everything on the device or on Samba, NFS, FTP and FTPS, and keep the same favourites on all your devices.</description>
+      <description lang="it_IT">Tieni i preferiti in cartelle e sottocartelle invece che in un unico lungo elenco. Ogni cartella e ogni preferito può avere icona, sfondo, colore e descrizione, e ogni cartella si può usare come widget della skin. Ciò che aggiungi da un add-on entra nella sezione di quell'add-on. Nascondi ciò che non ti serve, ripristina ciò che elimini per sbaglio, salva tutto sul dispositivo o su Samba, NFS, FTP e FTPS e ritrova gli stessi preferiti su tutti i tuoi dispositivi.</description>
+      <platform>all</platform>
+      <license>GPL-3.0-or-later</license>
+      <forum>https://t.me/worldlivetv</forum>
+      <website>https://worldlivetv.github.io/</website>
+      <assets>
+        <icon>resources/images/icon.png</icon>
+        <fanart>resources/images/fanart.jpg</fanart>
+      </assets>
+      <news>
+  v2.0.0~beta1
+  - Folders and subfolders for the favourites, with icon, background, colour, description and sort order
+  - "Add to Favourites Manager" in the context menu of Kodi
+  - What you add from an add-on goes into the section of that add-on
+  - Hide favourites and folders, or choose what to show
+  - Deleted items stay in the trash for 30 days and can be restored
+  - Copy or move the Kodi favourites into the folders
+  - Backup and restore, on the device or on Samba, NFS, FTP and FTPS
+  - Optional synchronization of the favourites between your devices
+      </news>
+    </extension>
+  </addon>
 </addons>
