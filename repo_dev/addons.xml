@@ -2,13 +2,14 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta9"
+         version="2.0.0~beta10"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
       <import addon="script.module.requests" version="2.27.0"/>
       <import addon="script.module.routing" version="0.2.0"/>
       <import addon="script.module.inputstreamhelper" version="0.7.0"/>
+      <import addon="plugin.program.favourites.manager" version="2.0.0~beta1"/>
       <import addon="inputstream.adaptive" version="21.5.10" optional="true"/>
       <import addon="pvr.iptvsimple" version="21.11.0" optional="true"/>
     </requires>
@@ -47,6 +48,14 @@
       </assets>
 
       <news>
+  v2.0.0~beta10
+  - New menu entry Favourites: the favourites of World Live TV 2 in Favourites Manager, installed with this addon
+  - To add a favourite, use "Add to Favourites Manager" in the context menu of a channel, movie, series, episode or folder
+  - Internal TV lists: always in the menu (an option hides them), with every channel and without the number in the name
+  - Favourites of live channels and radios keep working when the link of the channel changes
+  - A page or channel that is no longer available shows a message
+  - Images of webcams, radios and countries
+
   v2.0.0~beta9
   - Channel lists: the list selection opens without downloading the offline copies first
   - Channel lists: the lists composed by the user are available also when the server is offline
