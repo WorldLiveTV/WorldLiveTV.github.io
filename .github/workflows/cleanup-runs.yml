@@ -1,0 +1,66 @@
+# Deletes the old runs of every workflow of this repository, with their logs and artifacts.
+# It starts by hand (Actions > Clean up runs > Run workflow) or by itself once a month.
+name: Clean up runs
+on:
+  schedule:
+    - cron: "30 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: Latest completed runs to keep for each workflow
+        required: true
+        default: "10"
+      dry_run:
+        description: Only count the runs, without deleting them
+        type: boolean
+        default: false
+permissions:
+  actions: write
+concurrency: cleanup-runs
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Delete the old runs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          KEEP: ${{ inputs.keep || '10' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          # The token of a workflow allows 1000 requests per hour in a repository
+          MAX_DELETIONS: 800
+        run: |
+          if ! [[ "$KEEP" =~ ^[0-9]+$ ]]; then
+            echo "::error::The number of runs to keep is not valid"
+            exit 1
+          fi
+
+          # The whole list is read before deleting: every deletion would move the pages. The latest runs come first
+          gh api --paginate "repos/$REPOSITORY/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | select(.status == "completed") | "\(.workflow_id) \(.id)"' > runs.txt
+          awk -v keep="$KEEP" '++count[$1] > keep { print $2 }' runs.txt > old.txt
+          total=$(wc -l < old.txt)
+          echo "Completed runs: $(wc -l < runs.txt), to delete: $total"
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "Dry run: nothing deleted, $total runs would be" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          deleted=0
+          failed=0
+          # The oldest ones first
+          while read -r run_id; do
+            if gh api --method DELETE "repos/$REPOSITORY/actions/runs/$run_id" --silent; then
+              deleted=$((deleted + 1))
+            else
+              failed=$((failed + 1))
+            fi
+            sleep 0.5
+          done < <(tac old.txt | head -n "$MAX_DELETIONS")
+
+          echo "Deleted: $deleted, failed: $failed, left: $((total - deleted))" | tee -a "$GITHUB_STEP_SUMMARY"
+          if (( failed > 0 )); then
+            exit 1
+          fi
