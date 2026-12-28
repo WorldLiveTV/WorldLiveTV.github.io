@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta11"
+         version="2.0.0~beta12"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -48,6 +48,9 @@
       </assets>
 
       <news>
+  v2.0.0~beta12
+  - Pressing "i" during a movie or an episode shows its title and plot, for the addons that use the catalogues of World Live TV 2
+
   v2.0.0~beta11
   - Adding a favourite, Favourites Manager proposes the folder for it: Live channels, Radio, Movies, TV Series or Other
 
