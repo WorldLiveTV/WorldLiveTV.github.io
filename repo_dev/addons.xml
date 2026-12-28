@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta12"
+         version="2.0.0~beta13"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -48,6 +48,10 @@
       </assets>
 
       <news>
+  v2.0.0~beta13
+  - Pressing "i" during a movie or an episode also shows its poster, for the addons that use the catalogues of World Live TV 2
+  - Selecting a list no longer asks to enable PVR Simple Client while World Live TV 2 is restarting it
+
   v2.0.0~beta12
   - Pressing "i" during a movie or an episode shows its title and plot, for the addons that use the catalogues of World Live TV 2
 
