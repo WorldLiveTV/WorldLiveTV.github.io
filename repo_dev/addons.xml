@@ -157,7 +157,7 @@
   </addon>
   <addon id="plugin.program.favourites.manager"
          name="Favourites Manager"
-         version="2.0.0~beta4"
+         version="2.0.0~beta5"
          provider-name="CrAcK75">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -188,6 +188,9 @@
         <fanart>resources/images/fanart.jpg</fanart>
       </assets>
       <news>
+  v2.0.0~beta5
+  - Fixes and improvements
+
   v2.0.0~beta4
   - The folder chosen on the server is now saved, and so is the change to FTPS proposed by the test of the connection
   - The test of the connection tells its result in a window, then opens the settings again
