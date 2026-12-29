@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta14"
+         version="2.0.0~beta15"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -10,6 +10,7 @@
       <import addon="script.module.routing" version="0.2.0"/>
       <import addon="script.module.inputstreamhelper" version="0.7.0"/>
       <import addon="plugin.program.favourites.manager" version="2.0.0~beta2"/>
+      <import addon="plugin.video.youtube" version="8.0.0~beta21"/>
       <import addon="inputstream.adaptive" version="21.5.10" optional="true"/>
       <import addon="pvr.iptvsimple" version="21.11.0" optional="true"/>
     </requires>
@@ -48,6 +49,10 @@
       </assets>
 
       <news>
+  v2.0.0~beta15
+  - New full screen interface, off by default: turn it on in the settings
+  - Replay TV by day and channel, movies and series with posters, search and favourites
+
   v2.0.0~beta14
   - Fixes and improvements
 
@@ -129,16 +134,16 @@
       <platform>all</platform>
       <license>GPL-3.0-or-later</license>
       <forum>https://t.me/worldlivetv</forum>
-      <website>https://worldlivetv.github.io/</website>
+      <website>https://WorldLiveTV.github.io/</website>
       <source></source>
     </extension>
   </addon>
-  <addon id="repository.wltv.dev" name="WorldLiveTV Addon Repository dev" version="1.2.0" provider-name="WLTV-Group">
+  <addon id="repository.wltv.dev" name="WorldLiveTV Addon Repository dev" version="1.2.1" provider-name="WLTV-Group">
   	<extension point="xbmc.addon.repository" name="WorldLiveTV Addon Repository">
   		<dir>
-  			<info compressed="false">https://worldlivetv.github.io/repo_dev/addons.xml</info>
-  			<checksum>https://worldlivetv.github.io/repo_dev/addons.xml.md5</checksum>
-  			<datadir zip="true">https://worldlivetv.github.io/repo_dev/</datadir>
+  			<info compressed="false">https://WorldLiveTV.github.io/repo_dev/addons.xml</info>
+  			<checksum>https://WorldLiveTV.github.io/repo_dev/addons.xml.md5</checksum>
+  			<datadir zip="true">https://WorldLiveTV.github.io/repo_dev/</datadir>
   			<hashes>true</hashes>
   		</dir>
   	</extension>
@@ -149,7 +154,7 @@
   		<platform>all</platform>
   		<forum>https://t.me/worldlivetv</forum>
   		<social>https://t.me/worldlivetv</social>
-  		<website>https://worldlivetv.github.io</website>
+  		<website>https://WorldLiveTV.github.io</website>
   		<assets>
   			<icon>icon.png</icon>
   		</assets>
