@@ -13,9 +13,12 @@ PAGES = {
     "index.html": "",
     "addon/wltv2.html": "addon",
     "addon/favourites-manager.html": "addon",
+    "guida/index.html": "guida",
     "addon/repo.index.template": "repo",
     "addon/repo_dev.index.template": "repo_dev",
 }
+# The home has a menu of its own, the guide has none: it is opened from a link on Telegram
+WITHOUT_MENU = ("index.html", "guida/index.html")
 MENU = [
     ("", "Home"),
     ("addon/wltv2.html", "World Live TV 2"),
@@ -101,7 +104,7 @@ class PagesTests(unittest.TestCase):
     def test_menu_is_the_same(self):
         """The presentations have the whole menu, the page of a channel all but itself."""
         for page, folder in PAGES.items():
-            if page == "index.html":
+            if page in WITHOUT_MENU:
                 continue
             with self.subTest(page):
                 menu = [(resolve(folder, address), text) for address, text in read(page).menu]
