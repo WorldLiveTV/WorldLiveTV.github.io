@@ -1,6 +1,6 @@
 # Roadmap WorldLiveTV.github.io - Pagine degli add-on
 
-> Stato al 30/12/2026: nessuna fase iniziata. Prossima: S1.
+> Stato al 30/12/2026: S1 sviluppata e unita a `main`, da pubblicare e controllare online. Prossima: S3; S2 aspetta la S1 pubblicata e la decisione A1.
 
 ## 1. Obiettivo
 
@@ -28,6 +28,8 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 | D4 | Branch | resta solo `main`, da cui GitHub Pages pubblica il sito. Il `develop` del sito è fermo al 24/12/2026 e non si usa | 30/12/2026 |
 | D5 | crack75 | stessa struttura, in una fase successiva | 30/12/2026 |
 | D6 | Push | li fa sempre l'utente | 30/12/2026 |
+| D7 | Dati dello zip | nome, dimensione e data si leggono dall'ultimo commit di git, non dal disco: così l'anteprima funziona anche con lo sparse checkout. La data è il giorno, in Italia, del commit che ha pubblicato lo zip | 30/12/2026 |
+| D8 | Prima scrittura delle index | la fa la Action al primo push, non lo sviluppo: è la prova dell'intero percorso | 30/12/2026 |
 
 **Proposte**, valide se l'utente approva questa roadmap:
 
@@ -43,7 +45,7 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 
 | Fase | Risultato | Dipende da | Stato | Riferimento |
 |---|---|---|---|---|
-| S1 | Le index nascono da `addon/` e gli zip spariscono dal PC | - | ⬜ Da fare | |
+| S1 | Le index nascono da `addon/` e gli zip spariscono dal PC | - | 🟡 Da pubblicare | branch `feature/generated-indexes` |
 | S2 | Stessa struttura su `CrAcK75.github.io` | S1 pubblicata, A1 | ⬜ Da fare | |
 | S3 | Menu e presentazioni dei due add-on | S1 | ⬜ Da fare | |
 
@@ -69,6 +71,7 @@ S2 e S3 non dipendono l'una dall'altra.
   - Una pubblicazione può arrivare mentre la Action lavora: prima del push si riallinea a `main` e riprova.
   - Lo sparse checkout è stato provato su una copia: commit e pull non toccano i 58 file esclusi e `git sparse-checkout disable` li riporta. In Git Bash il comando altera i percorsi e non esclude nulla.
   - Mai eliminare o rinominare i file della 1.x in `repo/` (regola 17 dell'`AGENTS.md` di `plugin.video.wltv`).
+- **Esito (30/12/2026)**: script, test, Action, home e documenti fatti; in `plugin.video.wltv` aggiornati `docs/RILASCIO.md` e `README.md` (branch `docs/site-generated-indexes`). I comandi della Action che scrivono e fanno il push sono stati provati su un remoto locale, anche con una pubblicazione concorrente. **Da provare dopo il push**: il permesso per `pages/builds`, l'avvio dopo il push di un add-on con la deploy key, lo zip visto da Kodi, lo sparse checkout sulla copia vera. **Limite noto**: la Action del sito riprova il push, quelle degli add-on no; se le due lavorano nello stesso momento, il push dell'add-on può essere rifiutato e il suo job va ripetuto.
 - **In parallelo**: no.
 
 ### S2 — Stessa struttura su `CrAcK75.github.io`
