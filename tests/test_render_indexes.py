@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SITE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SITE / "tools"))
@@ -109,6 +110,15 @@ class RenderIndexesTests(unittest.TestCase):
         self.commit("2026-12-28T10:00:00+01:00")
         self.run_script()
         self.assertIn(">24/12/2026<", self.page("repo_dev/index.html"))
+
+    def test_date_is_in_the_local_time_zone(self):
+        """A zip committed in UTC late in the evening has the date of the next day one hour further east."""
+        self.write("repo_dev/repository.wltv.dev-1.3.0.zip", "x")
+        self.commit("2026-12-29T23:30:00+00:00")
+        for time_zone, expected in (("XXX-1", "30/12/2026"), ("UTC0", "29/12/2026")):
+            with self.subTest(time_zone), mock.patch.dict(os.environ, {"TZ": time_zone}):
+                self.run_script()
+                self.assertIn(f">{expected}<", self.page("repo_dev/index.html"))
 
     def test_other_files_are_ignored(self):
         """Checksums, zips of the other channel, zips in subfolders and files not committed are not offered."""

@@ -77,7 +77,8 @@ def find_latest_zip(root: Path, channel: str) -> RepositoryZip:
 
     _, version, size = max(found)
     name = f"{addon_id}-{version}.zip"
-    published = run_git(root, "log", "-1", "--format=%cd", "--date=short", "HEAD", "--", f"{channel}/{name}").strip()
+    # The day in the local time zone: the addon workflows commit in UTC, a day behind Italy around midnight
+    published = run_git(root, "log", "-1", "--format=%cd", "--date=short-local", "HEAD", "--", f"{channel}/{name}").strip()
     return RepositoryZip(name, version, size, date.fromisoformat(published))
 
 

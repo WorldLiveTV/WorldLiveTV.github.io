@@ -31,8 +31,8 @@ Ogni pagina propone lo zip con la versione più alta del repository del suo cana
 | `@ZIP_NAME@` | nome dello zip (obbligatorio) | `repository.wltv.dev-1.2.1.zip` |
 | `@ZIP_VERSION@` | versione | `1.2.1` |
 | `@ZIP_SIZE@` | dimensione | `38.81 KiB` |
-| `@ZIP_DATE@` | data del commit che ha pubblicato lo zip | `29/12/2026` |
-| `@ZIP_DATE_ISO@` | la stessa data per l'attributo `datetime` | `2026-12-29` |
+| `@ZIP_DATE@` | giorno, in Italia, del commit che ha pubblicato lo zip | `30/12/2026` |
+| `@ZIP_DATE_ISO@` | la stessa data per l'attributo `datetime` | `2026-12-30` |
 
 Kodi legge le due pagine come elenco di file. Il link allo zip deve quindi restare in una riga di tabella, con il solo attributo `href`, relativo e uguale al testo. Nei commenti non si scrive mai un tag di link: Kodi legge anche quelli.
 
