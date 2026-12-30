@@ -9,13 +9,22 @@ Supporto: [gruppo Telegram](https://t.me/WorldLiveTv).
 | Percorso | Contenuto | Chi lo scrive |
 |---|---|---|
 | `index.html`, `css/`, `images/`, `favicon.svg` | home e stile del sito | a mano |
-| `addon/` | modelli delle index dei due repository: `repo.index.template` e `repo_dev.index.template` | a mano |
+| `addon/` | presentazioni degli add-on (`wltv2.html`, `favourites-manager.html`), le loro immagini (`images/`) e i modelli delle index dei due repository (`repo.index.template`, `repo_dev.index.template`) | a mano |
 | `repo/` | canale stabile: zip, `addons.xml` e `index.html` | le Action |
 | `repo_dev/` | canale beta: zip, `addons.xml` e `index.html` | le Action |
 | `tools/render_indexes.py` | crea le due index dai modelli (Python 3.8 o successivo, nessun pacchetto da installare) | a mano |
-| `tests/` | test dello script | a mano |
+| `tests/` | test dello script e delle pagine | a mano |
 
 Gli zip e gli `addons.xml` arrivano dalle Action di pubblicazione degli add-on. I file della versione 1.x in `repo/` non si eliminano e non si rinominano: i client già installati li usano ancora.
+
+## Presentazioni degli add-on
+
+`addon/wltv2.html` e `addon/favourites-manager.html` descrivono World Live TV 2 e Favourites Manager e usano lo stile di `css/site.css`.
+
+- **Menu**: è scritto nelle due presentazioni e nei due modelli delle index. Una voce nuova si aggiunge in tutti e quattro i file e in `MENU` di `tests/test_pages.py`, che controlla che siano uguali; la pagina di un repository non elenca sé stessa.
+- **Immagini**: 1920x1080, in italiano, con titoli e locandine inventati. Quelle di World Live TV 2 sono `screen1.png`, `screen2.png` e `screen3.png` del suo progetto.
+- **Quando si pubblicano**: insieme alla beta che contiene le funzioni descritte.
+- **Alla prima versione stabile** di un add-on si cambiano a mano l'etichetta *In beta*, il pulsante e la sezione *Installazione*.
 
 ## Index dei repository
 

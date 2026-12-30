@@ -1,6 +1,6 @@
 # Roadmap WorldLiveTV.github.io - Pagine degli add-on
 
-> Stato al 30/12/2026: S1 sviluppata e unita a `main`, da pubblicare e controllare online. Prossima: S3; S2 aspetta la S1 pubblicata e la decisione A1.
+> Stato al 30/12/2026: S1 pubblicata; S3 sviluppata e unita a `main`, da pubblicare insieme alle prossime beta dei due add-on. Prossima: S2, che aspetta la decisione A1.
 
 ## 1. Obiettivo
 
@@ -31,7 +31,7 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 | D7 | Dati dello zip | nome, dimensione e data si leggono dall'ultimo commit di git, non dal disco: così l'anteprima funziona anche con lo sparse checkout. La data è il giorno, in Italia, del commit che ha pubblicato lo zip | 30/12/2026 |
 | D8 | Prima scrittura delle index | la fa la Action al primo push, non lo sviluppo: è la prova dell'intero percorso | 30/12/2026 |
 
-**Proposte**, valide se l'utente approva questa roadmap:
+**Proposte**, approvate dall'utente con l'avvio della S3 il 30/12/2026:
 
 | # | Tema | Proposta |
 |---|---|---|
@@ -45,9 +45,9 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 
 | Fase | Risultato | Dipende da | Stato | Riferimento |
 |---|---|---|---|---|
-| S1 | Le index nascono da `addon/` e gli zip spariscono dal PC | - | 🟡 Da pubblicare | branch `feature/generated-indexes` |
+| S1 | Le index nascono da `addon/` e gli zip spariscono dal PC | - | ✅ Pubblicata | branch `feature/generated-indexes` |
 | S2 | Stessa struttura su `CrAcK75.github.io` | S1 pubblicata, A1 | ⬜ Da fare | |
-| S3 | Menu e presentazioni dei due add-on | S1 | ⬜ Da fare | |
+| S3 | Menu e presentazioni dei due add-on | S1 | 🟡 Da pubblicare con le prossime beta | branch `feature/addon-pages` |
 
 S2 e S3 non dipendono l'una dall'altra.
 
@@ -72,6 +72,7 @@ S2 e S3 non dipendono l'una dall'altra.
   - Lo sparse checkout è stato provato su una copia: commit e pull non toccano i 58 file esclusi e `git sparse-checkout disable` li riporta. In Git Bash il comando altera i percorsi e non esclude nulla.
   - Mai eliminare o rinominare i file della 1.x in `repo/` (regola 17 dell'`AGENTS.md` di `plugin.video.wltv`).
 - **Esito (30/12/2026)**: script, test, Action, home e documenti fatti; in `plugin.video.wltv` aggiornati `docs/RILASCIO.md` e `README.md` (branch `docs/site-generated-indexes`). I comandi della Action che scrivono e fanno il push sono stati provati su un remoto locale, anche con una pubblicazione concorrente. **Da provare dopo il push**: il permesso per `pages/builds`, l'avvio dopo il push di un add-on con la deploy key, lo zip visto da Kodi, lo sparse checkout sulla copia vera. **Limite noto**: la Action del sito riprova il push, quelle degli add-on no; se le due lavorano nello stesso momento, il push dell'add-on può essere rifiutato e il suo job va ripetuto.
+- **Dopo il push (30/12/2026)**: la Action ha scritto le due index e il sito le mostra; `repo_dev` offre `repository.wltv.dev-1.2.1.zip` e lo sparse checkout è attivo con `git status` pulito. Resta da vedere l'avvio della Action dopo il push di un add-on con la deploy key, alla prossima pubblicazione di un pacchetto `repository.wltv*`.
 - **In parallelo**: no.
 
 ### S2 — Stessa struttura su `CrAcK75.github.io`
@@ -102,6 +103,12 @@ S2 e S3 non dipendono l'una dall'altra.
   - Le voci del menu puntano a `../addon/...`: il testo è diverso dall'indirizzo, quindi Kodi non le prende per file.
   - Il merge si può fare prima; il push aspetta le prossime beta dei due add-on, che decide l'utente.
 - **In parallelo**: le due presentazioni, dopo aver fissato stile e menu.
+- **Esito (30/12/2026)**: presentazioni, immagini, menu e link dalla home fatti; `tests/test_pages.py` controlla indirizzi locali, menu e testo alternativo delle immagini. Pagine provate sul PC e a 375 pixel; in un Kodi isolato `Installa da file zip` mostra un solo zip in ognuna delle due sorgenti.
+- **Decisioni prese nello sviluppo**:
+  - le istruzioni usano i nomi italiani ufficiali di Kodi ("Sorgenti sconosciute", "Gestore file");
+  - la pagina di `repo_dev` spiega di impostare `Aggiorna add-on ufficiali da` su `Qualsiasi repository`: World Live TV 2 richiede una versione di YouTube che non è nel repository ufficiale e con l'impostazione normale Kodi rifiuta l'installazione;
+  - le presentazioni rimandano a `repo_dev` per i passi completi, così sono scritti in un posto solo.
+- **Prima del push**: controllare che le beta pubblicate contengano le funzioni descritte, in particolare l'interfaccia a tutto schermo di Favourites Manager e la colonna delle categorie di World Live TV 2. **Dopo**: aprire le pagine online da PC e da telefono.
 
 ## 5. Decisioni aperte
 
