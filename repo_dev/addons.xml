@@ -162,7 +162,7 @@
   </addon>
   <addon id="plugin.program.favourites.manager"
          name="Favourites Manager"
-         version="2.0.0~beta5"
+         version="2.0.0~beta6"
          provider-name="CrAcK75">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -191,8 +191,13 @@
       <assets>
         <icon>resources/images/icon.png</icon>
         <fanart>resources/images/fanart.jpg</fanart>
+        <screenshot>resources/images/screen1.png</screenshot>
+        <screenshot>resources/images/screen2.png</screenshot>
       </assets>
       <news>
+  v2.0.0~beta6
+  - Fixes and improvements
+
   v2.0.0~beta5
   - Fixes and improvements
 
