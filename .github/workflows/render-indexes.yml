@@ -1,0 +1,76 @@
+# Writes repo/index.html and repo_dev/index.html from the templates in addon/, with the latest zip of each repository addon.
+# It starts when a template, the script or the zip of a repository addon changes on main, or by hand (Actions > Render the
+# index pages > Run workflow). By hand, or when a run is repeated, it always asks for a new publication, even when the pages have not changed.
+name: Render the index pages
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "addon/**"
+      - "tools/render_indexes.py"
+      - "repo/repository.wltv*.zip"
+      - "repo_dev/repository.wltv*.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: render-indexes
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          # The date of a zip is that of its commit: the whole history is needed, but not the content of the old zips
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+
+      - name: Render, commit and push
+        id: render
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            # An addon can be published in the meantime: every attempt starts again from the latest main
+            git fetch origin main
+            git reset --hard origin/main
+            python tools/render_indexes.py
+            git add repo/index.html repo_dev/index.html
+            if git diff --cached --quiet; then
+              echo "The index pages are already up to date" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git commit -m "Render the index pages"
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "Index pages updated" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Push refused, attempt $attempt"
+            sleep 5
+          done
+          echo "::error::main changed at every attempt: run the workflow again"
+          exit 1
+
+      # GitHub Pages ignores the commits made with the token of a workflow: the publication must be requested
+      - name: Request the publication
+        # A second attempt repeats the request: the pages may have been pushed by the first one
+        if: steps.render.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
