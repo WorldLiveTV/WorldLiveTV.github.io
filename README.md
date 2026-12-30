@@ -10,6 +10,7 @@ Supporto: [gruppo Telegram](https://t.me/WorldLiveTv).
 |---|---|---|
 | `index.html`, `css/`, `images/`, `favicon.svg` | home e stile del sito | a mano |
 | `addon/` | presentazioni degli add-on (`wltv2.html`, `favourites-manager.html`), le loro immagini (`images/`) e i modelli delle index dei due repository (`repo.index.template`, `repo_dev.index.template`) | a mano |
+| `guida/` | guida di installazione di World Live TV 2, con le sue immagini | a mano |
 | `repo/` | canale stabile: zip, `addons.xml` e `index.html` | le Action |
 | `repo_dev/` | canale beta: zip, `addons.xml` e `index.html` | le Action |
 | `tools/render_indexes.py` | crea le due index dai modelli (Python 3.8 o successivo, nessun pacchetto da installare) | a mano |
@@ -25,6 +26,15 @@ Gli zip e gli `addons.xml` arrivano dalle Action di pubblicazione degli add-on. 
 - **Immagini**: 1920x1080, in italiano, con titoli e locandine inventati. Quelle di World Live TV 2 sono `screen1.png`, `screen2.png` e `screen3.png` del suo progetto.
 - **Quando si pubblicano**: insieme alla beta che contiene le funzioni descritte.
 - **Alla prima versione stabile** di un add-on si cambiano a mano l'etichetta *In beta*, il pulsante e la sezione *Installazione*.
+
+## Guida di installazione
+
+`guida/index.html` è la guida passo per passo di World Live TV 2, da condividere su Telegram: <https://worldlivetv.github.io/guida/>. Sostituisce la pagina di telegra.ph, che non accetta più il caricamento delle immagini.
+
+- **Stile**: una sola colonna chiara, come su telegra.ph. È scritto nella pagina e non usa `css/site.css`.
+- **Link a un passo**: ogni passo ha il suo indirizzo, per esempio `https://worldlivetv.github.io/guida/#passo-9`.
+- **Anteprima su Telegram**: titolo, testo e immagine sono nei tag `og:` della pagina; l'immagine è `guida/images/anteprima.png`.
+- **Immagini**: JPG da 640x360 numerate nell'ordine in cui compaiono, con larghezza e altezza nella pagina. Niente WebP: Instant View di Telegram accetta solo JPG e PNG.
 
 ## Index dei repository
 
