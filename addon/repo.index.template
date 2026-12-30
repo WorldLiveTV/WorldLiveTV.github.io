@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  This page is generated: edit addon/repo.index.template, then tools/render_indexes.py writes repo/index.html.
+  Kodi reads this page as a directory listing (HTTP file source). Keep the file entry as an anchor
+  with a relative href as its only attribute and a link text identical to the file name.
+  Never write an anchor tag in comments: Kodi parses them too.
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repository stabile – World Live TV</title>
+  <meta name="description" content="Le versioni ufficiali, consigliate a tutti. Si installa una volta e Kodi aggiorna da solo World Live TV.">
+  <meta name="theme-color" content="#161415">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <img src="../images/wltv.png" width="501" height="137" alt="World Live TV">
+      <nav aria-label="Principale">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../repo_dev/">Repository beta</a></li>
+          <li><a href="https://t.me/worldlivetv">Telegram</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap repo">
+    <div class="head">
+      <span class="channel">Canale stabile</span>
+      <h1>Repository stabile</h1>
+      <p class="lead">Le versioni ufficiali, consigliate a tutti. Si installa una volta e Kodi aggiorna da solo World Live TV.</p>
+    </div>
+
+    <div class="panel">
+      <h2>File da installare</h2>
+      <table class="files">
+        <thead><tr><th>File</th><th>Versione</th><th>Dimensione</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="@ZIP_NAME@">@ZIP_NAME@</a></td>
+            <td data-label="Versione">@ZIP_VERSION@</td>
+            <td data-label="Dimensione">@ZIP_SIZE@</td>
+            <td data-label="Data"><time datetime="@ZIP_DATE_ISO@ 00:00">@ZIP_DATE@</time></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Installazione in Kodi</h2>
+      <ol class="steps">
+        <li><h3>Consenti le origini sconosciute</h3><p>In Impostazioni → Sistema → Add-on → Origini sconosciute.</p></li>
+        <li><h3>Aggiungi la sorgente</h3><p>In Impostazioni → File manager → Aggiungi sorgente scrivi <code>https://worldlivetv.github.io/<wbr>repo/</code></p></li>
+        <li><h3>Installa il repository</h3><p>In Add-on → Installa da file zip apri la sorgente e scegli il file zip.</p></li>
+        <li><h3>Installa World Live TV</h3><p>In Add-on → Installa da repository → WorldLiveTV Addon Repository scegli World Live TV.</p></li>
+      </ol>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>Serve aiuto? Scrivi nel <a href="https://t.me/worldlivetv">gruppo Telegram</a>.</p></div>
+  </footer>
+</body>
+</html>
