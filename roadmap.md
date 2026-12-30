@@ -1,6 +1,6 @@
 # Roadmap WorldLiveTV.github.io - Pagine degli add-on
 
-> Stato al 30/12/2026: S1 pubblicata; S3 sviluppata e unita a `main`, da pubblicare insieme alle prossime beta dei due add-on. Prossima: S2, che aspetta la decisione A1.
+> Stato al 30/12/2026: S1 pubblicata; S2 e S3 sviluppate e unite, da pubblicare: la S2 con il push di `CrAcK75.github.io`, la S3 insieme alle prossime beta dei due add-on. Nessuna fase resta da sviluppare.
 
 ## 1. Obiettivo
 
@@ -30,6 +30,7 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 | D6 | Push | li fa sempre l'utente | 30/12/2026 |
 | D7 | Dati dello zip | nome, dimensione e data si leggono dall'ultimo commit di git, non dal disco: così l'anteprima funziona anche con lo sparse checkout. La data è il giorno, in Italia, del commit che ha pubblicato lo zip | 30/12/2026 |
 | D8 | Prima scrittura delle index | la fa la Action al primo push, non lo sviluppo: è la prova dell'intero percorso | 30/12/2026 |
+| D9 | Da dove si pubblica XPlayer (era A1) | da `CrAcK75.github.io.publish`, una seconda copia completa del sito usata solo dallo strumento di pubblicazione. È la proposta della roadmap, applicata nella S2 senza una conferma esplicita: per cambiarla basta `siteFolder` in `publish.json` | 30/12/2026 |
 
 **Proposte**, approvate dall'utente con l'avvio della S3 il 30/12/2026:
 
@@ -46,7 +47,7 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 | Fase | Risultato | Dipende da | Stato | Riferimento |
 |---|---|---|---|---|
 | S1 | Le index nascono da `addon/` e gli zip spariscono dal PC | - | ✅ Pubblicata | branch `feature/generated-indexes` |
-| S2 | Stessa struttura su `CrAcK75.github.io` | S1 pubblicata, A1 | ⬜ Da fare | |
+| S2 | Stessa struttura su `CrAcK75.github.io` | S1 pubblicata | 🟡 Da pubblicare | branch `feature/generated-indexes` nel sito, `feature/site-pages` in XPlayer, `feature/xplayer-publish-clone` in Plugin Publisher |
 | S3 | Menu e presentazioni dei due add-on | S1 | 🟡 Da pubblicare con le prossime beta | branch `feature/addon-pages` |
 
 S2 e S3 non dipendono l'una dall'altra.
@@ -80,7 +81,7 @@ S2 e S3 non dipendono l'una dall'altra.
 - **Voci**:
   - in `CrAcK75.github.io`: `addon/xplayer.html` con le immagini, i modelli delle due index, lo script e la Action della S1. `repo/xplayer.html` diventa un rimando alla pagina nuova;
   - in `plugin.video.xplayer`: `tools/publish_addon.py` smette di scrivere index e presentazione; `kodi-repository/index.html`, `xplayer.html` e `xplayer/` si spostano nel sito; test, `README.md`, `AGENTS.md` (regola 37) e la decisione D21 della sua `roadmap.md` aggiornati;
-  - pubblicazione di XPlayer secondo A1; se cambia la cartella, `siteFolder` nella configurazione di `plugin.publisher`;
+  - pubblicazione di XPlayer secondo D9; se cambia la cartella, `siteFolder` nella configurazione di `plugin.publisher`;
   - sparse checkout nella copia locale del sito.
 - **Fatto quando**: si pubblica una versione di XPlayer senza riportare `repo` e `repo_dev` nella cartella di lavoro del sito, e online le due index e la presentazione sono corrette.
 - **Note tecniche**:
@@ -88,6 +89,15 @@ S2 e S3 non dipendono l'una dall'altra.
   - Qui le index devono continuare a elencare `addons.xml` e `addons.xml.md5`.
   - Lo strumento legge i file già pubblicati, quindi non può lavorare in una copia con lo sparse checkout attivo.
 - **In parallelo**: no.
+- **Esito (30/12/2026)**: fatto nei tre progetti. Provato su copie temporanee, con i comandi veri della Action: una beta e una stabile pubblicate dalla copia completa, pagine e MD5 corretti, `repo` e `repo_dev` mai tornati nella copia di lavoro.
+- **Decisioni prese nello sviluppo**:
+  - un solo modello, `addon/index.template`, con le parti `only repo`, `only repo_dev`, `only published` e `only unpublished`; zip, nome del repository e presenza di XPlayer si leggono dall'`addons.xml` del canale;
+  - il rimando `repo/xplayer.html` lo scrive lo script, come le index;
+  - la presentazione è una pagina fissa: se XPlayer ha o no una versione stabile lo dice la pagina di `repo`, che si aggiorna da sola;
+  - lo strumento di XPlayer si ferma se nella copia del sito mancano `repo` o `repo_dev`;
+  - le istruzioni usano i nomi italiani ufficiali di Kodi, e la pagina beta spiega di scegliere "Qualsiasi repository" per la beta di YouTube, come nella S3.
+- **Prima del push**: nella copia di lavoro del sito c'è la pubblicazione di XPlayer `1.0.0~beta3` senza commit. Va salvata tutta, `repo/xplayer.html` compreso, e pubblicata con lo stesso push: la Action sostituisce poi quella pagina con il rimando.
+- **Dopo il push dell'utente**: controllare che la Action riesca e che le pagine online siano giuste; poi `git pull` e sparse checkout nella copia di lavoro e clone di `CrAcK75.github.io.publish`, con i comandi del `README.md` di quel sito.
 
 ### S3 — Menu e presentazioni dei due add-on
 
@@ -112,9 +122,7 @@ S2 e S3 non dipendono l'una dall'altra.
 
 ## 5. Decisioni aperte
 
-| # | Domanda | Opzioni | Fase bloccata |
-|---|---|---|---|
-| A1 | Da dove si pubblica XPlayer quando il sito sul PC non ha più `repo` e `repo_dev`? | **Proposta:** una seconda copia completa del sito, usata solo dallo strumento di pubblicazione. Oppure una Action, come per gli altri add-on: il progetto XPlayer oggi non ha un repository remoto, quindi andrebbe prima creato su GitHub con le sue chiavi | S2 |
+Nessuna.
 
 ## 6. Rinviato o escluso
 
