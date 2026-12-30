@@ -30,7 +30,7 @@ La stessa struttura si porta poi su `CrAcK75.github.io`, il sito di XPlayer, che
 | D6 | Push | li fa sempre l'utente | 30/12/2026 |
 | D7 | Dati dello zip | nome, dimensione e data si leggono dall'ultimo commit di git, non dal disco: così l'anteprima funziona anche con lo sparse checkout. La data è il giorno, in Italia, del commit che ha pubblicato lo zip | 30/12/2026 |
 | D8 | Prima scrittura delle index | la fa la Action al primo push, non lo sviluppo: è la prova dell'intero percorso | 30/12/2026 |
-| D9 | Da dove si pubblica XPlayer (era A1) | da `CrAcK75.github.io.publish`, una seconda copia completa del sito usata solo dallo strumento di pubblicazione. È la proposta della roadmap, applicata nella S2 senza una conferma esplicita: per cambiarla basta `siteFolder` in `publish.json` | 30/12/2026 |
+| D9 | Da dove si pubblica XPlayer (era A1) | da `CrAcK75.github.io`, l'unica copia locale del sito: lo sparse checkout riguarda solo `WorldLiveTV.github.io` (scelta dell'utente, che sostituisce la proposta di una seconda copia) | 30/12/2026 |
 
 **Proposte**, approvate dall'utente con l'avvio della S3 il 30/12/2026:
 
@@ -97,7 +97,7 @@ S2 e S3 non dipendono l'una dall'altra.
   - lo strumento di XPlayer si ferma se nella copia del sito mancano `repo` o `repo_dev`;
   - le istruzioni usano i nomi italiani ufficiali di Kodi, e la pagina beta spiega di scegliere "Qualsiasi repository" per la beta di YouTube, come nella S3.
 - **Prima del push**: nella copia di lavoro del sito c'è la pubblicazione di XPlayer `1.0.0~beta3` senza commit. Va salvata tutta, `repo/xplayer.html` compreso, e pubblicata con lo stesso push: la Action sostituisce poi quella pagina con il rimando.
-- **Dopo il push dell'utente**: controllare che la Action riesca e che le pagine online siano giuste; poi `git pull` e sparse checkout nella copia di lavoro e clone di `CrAcK75.github.io.publish`, con i comandi del `README.md` di quel sito.
+- **Dopo il push dell'utente**: controllare che la Action riesca e che le pagine online siano giuste; poi `git pull` nella copia di lavoro, senza sparse checkout né seconda copia (D9).
 
 ### S3 — Menu e presentazioni dei due add-on
 
