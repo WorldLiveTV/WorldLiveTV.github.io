@@ -34,7 +34,7 @@ Gli zip e gli `addons.xml` arrivano dalle Action di pubblicazione degli add-on. 
 - **Stile**: una sola colonna chiara, come su telegra.ph. È scritto nella pagina e non usa `css/site.css`.
 - **Link a un passo**: ogni passo ha il suo indirizzo, per esempio `https://worldlivetv.github.io/guida/#passo-9`.
 - **Anteprima su Telegram**: titolo, testo e immagine sono nei tag `og:` della pagina; l'immagine è `guida/images/anteprima.png`.
-- **Immagini**: JPG numerate nell'ordine in cui compaiono, con larghezza e altezza nella pagina. Niente WebP: Instant View di Telegram accetta solo JPG e PNG.
+- **Immagini**: JPG da 640x360 numerate nell'ordine in cui compaiono, con larghezza e altezza nella pagina. Niente WebP: Instant View di Telegram accetta solo JPG e PNG.
 
 ## Index dei repository
 
