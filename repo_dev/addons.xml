@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta17"
+         version="2.0.0~beta18"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -49,6 +49,9 @@
       </assets>
 
       <news>
+  v2.0.0~beta18
+  - New logo, without the word helper
+
   v2.0.0~beta17
   - Manage Lists: the groups of a list open from its row, and can be selected or deselected all together
   - Manage Lists: a list left without groups is removed, instead of becoming complete again; looking at the groups no longer adds the list
