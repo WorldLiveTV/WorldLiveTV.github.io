@@ -1,4 +1,4 @@
-/* World Live TV site: shared styles for the home page and the two Kodi repository pages. */
+/* World Live TV site: shared styles for the home page, the presentations of the addons and the two Kodi repository pages. */
 :root {
   color-scheme: dark;
   --ground: #161415;
@@ -92,6 +92,14 @@ figcaption { margin-top: .875rem; }
 .site-footer .wrap { display: grid; gap: .75rem; }
 
 
+/* Presentations of the addons */
+.icon { width: 5.5rem; }
+.show { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; align-items: center; }
+.show + .show { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.show > div { display: grid; gap: 1rem; }
+.show p, .remark { color: var(--muted); }
+.remark { margin-top: 2.25rem; }
+
 /* Repository pages */
 .repo { display: grid; gap: 2rem; padding-block: clamp(1.5rem, 6vh, 4rem) 4rem; max-width: 52rem; }
 .repo .head { margin: 0; }
@@ -106,11 +114,12 @@ figcaption { margin-top: .875rem; }
 .files a { display: inline-block; padding-block: .375rem; font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
 
 @media (max-width: 56rem) {
-  .hero, .install, .next { grid-template-columns: 1fr; }
+  .hero, .install, .next, .show { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 38rem) {
   .features, .shots { grid-template-columns: 1fr; }
+  .show { gap: 1.5rem; }
   .steps code { font-size: .72em; }
   .files thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .files tr { display: grid; }
