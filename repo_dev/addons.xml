@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta18"
+         version="2.0.0~beta19"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -49,6 +49,12 @@
       </assets>
 
       <news>
+  v2.0.0~beta19
+  - Full screen interface: new TV channels tile, with the official lists, their groups and channels, and what is on air
+  - TV channels: the TV guide of a group as a grid along the hours
+  - TV channels: lists and groups are in a panel, opened with left, that leaves more room to the channels
+  - Windows: the free movies and episodes of Rakuten TV open in Chrome or Edge, and are controlled with the remote; an option turns it off
+
   v2.0.0~beta18
   - New logo, without the word helper
 
