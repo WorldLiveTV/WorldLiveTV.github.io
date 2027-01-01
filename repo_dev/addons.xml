@@ -2,9 +2,10 @@
 <addons>
   <!-- Copyright (C) 2026 CrAcK75 -->
   <!-- Copyright (C) 2026 CrAcK75 -->
+  <!-- Copyright (C) 2026 CrAcK75 -->
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta23"
+         version="2.0.0~beta24"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -52,6 +53,9 @@
       </assets>
 
       <news>
+  v2.0.0~beta24
+  - Android: Rakuten TV movies and series are requested as an Android TV, to get them in HD when available
+
   v2.0.0~beta23
   - Android: Rakuten TV movies and series are requested as an Android device, to fix the refused license
 
