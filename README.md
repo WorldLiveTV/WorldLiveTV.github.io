@@ -84,3 +84,7 @@ git sparse-checkout disable
 ```
 
 Finito il lavoro si ripete il primo comando.
+
+## Licenza
+
+Copyright (C) 2020-2027 CrAcK75 and the World Live TV contributors. Licenza: GPL-3.0-or-later ([LICENSE](LICENSE)).
