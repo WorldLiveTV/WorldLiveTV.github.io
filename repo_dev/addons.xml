@@ -193,9 +193,10 @@
   		</assets>
   	</extension>
   </addon>
+  <!-- Copyright (C) 2026 CrAcK75 -->
   <addon id="plugin.program.favourites.manager"
          name="Favourites Manager"
-         version="2.0.0~beta6"
+         version="2.0.0~beta7"
          provider-name="CrAcK75">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -228,6 +229,9 @@
         <screenshot>resources/images/screen2.png</screenshot>
       </assets>
       <news>
+  v2.0.0~beta7
+  - An addon can update the addresses of the images of its favourites, when its site changes address
+
   v2.0.0~beta6
   - Fixes and improvements
 
