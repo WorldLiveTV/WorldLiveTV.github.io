@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <addons>
   <!-- Copyright (C) 2026 CrAcK75 -->
+  <!-- Copyright (C) 2026 CrAcK75 -->
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta22"
+         version="2.0.0~beta23"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -51,6 +52,9 @@
       </assets>
 
       <news>
+  v2.0.0~beta23
+  - Android: Rakuten TV movies and series are requested as an Android device, to fix the refused license
+
   v2.0.0~beta22
   - Windows: while a movie plays in Chrome or Edge, the volume and mute of Kodi work, and up and down jump as in Kodi
   - Windows: the playback in the browser is now a separate module, Browser Player, installed with this addon
