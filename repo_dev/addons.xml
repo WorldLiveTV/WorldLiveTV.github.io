@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta19"
+         version="2.0.0~beta20"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -49,6 +49,10 @@
       </assets>
 
       <news>
+  v2.0.0~beta20
+  - TV channels: a list shows all its channels, in its own order; OK on an open list goes to them, left closes it
+  - TV channels: the card of the channel and the Grid button no longer blink while going through lists and groups
+
   v2.0.0~beta19
   - Full screen interface: new TV channels tile, with the official lists, their groups and channels, and what is on air
   - TV channels: the TV guide of a group as a grid along the hours
