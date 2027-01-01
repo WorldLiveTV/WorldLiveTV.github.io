@@ -289,4 +289,31 @@
           <reuselanguageinvoker>true</reuselanguageinvoker>
       </extension>
   </addon>
+  <!-- Copyright (C) 2027 CrAcK75 -->
+  <addon id="script.module.browserplayer"
+         name="Browser Player"
+         version="1.0.0~beta1"
+         provider-name="CrAcK75">
+    <requires>
+      <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.module" library="lib"/>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Play web pages full screen in Chrome or Edge from Kodi</summary>
+      <summary lang="it_IT">Riproduce le pagine web a schermo intero in Chrome o Edge da Kodi</summary>
+      <description lang="en_GB">Module for other add-ons. On Windows it opens full screen, in Google Chrome or Microsoft Edge, the pages whose video Kodi cannot play, and the remote control goes on working as in Kodi: stop, pause, jumps and volume. At the end Kodi comes back to the front.</description>
+      <description lang="it_IT">Modulo per altri add-on. Su Windows apre a schermo intero, in Google Chrome o Microsoft Edge, le pagine con un video che Kodi non può riprodurre, e il telecomando continua a funzionare come in Kodi: stop, pausa, salti e volume. Alla fine Kodi torna in primo piano.</description>
+      <platform>all</platform>
+      <license>GPL-3.0-or-later</license>
+      <forum>https://t.me/worldlivetv</forum>
+      <website>https://worldlivetv.github.io/</website>
+      <assets>
+        <icon>resources/icon.png</icon>
+      </assets>
+      <news>
+  v1.0.0~beta1
+  - First version: plays a page full screen in Chrome or Edge, driven by the remote control
+      </news>
+    </extension>
+  </addon>
 </addons>
