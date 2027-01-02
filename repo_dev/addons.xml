@@ -3,9 +3,10 @@
   <!-- Copyright (C) 2026 CrAcK75 -->
   <!-- Copyright (C) 2026 CrAcK75 -->
   <!-- Copyright (C) 2026 CrAcK75 -->
+  <!-- Copyright (C) 2026 CrAcK75 -->
   <addon id="plugin.video.wltv"
          name="World Live TV 2"
-         version="2.0.0~beta24"
+         version="2.0.0~beta26"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -53,6 +54,18 @@
       </assets>
 
       <news>
+  v2.0.0~beta26
+  - Free movies and TV series: new sources WeDo TV, Plex and ARTE
+  - Full screen interface: the card of a WeDo TV, Plex or ARTE title shows the languages of its audio and subtitles
+  - Full screen interface: arrows beside the sources tell when there are more of them
+  - Live channels: new source Plex, and fixes to the channels of WeDo TV
+  - The first time a new version is opened, a window shows what is new
+  - Full screen interface: the i icon of the first screen opens the news of every version
+
+  v2.0.0~beta25
+  - Radio Saiuz TV: the channels work again with the new site of the broadcaster
+  - Free movies and TV series: new source Nexo TV, with movies, documentaries and series
+
   v2.0.0~beta24
   - Android: Rakuten TV movies and series are requested as an Android TV, to get them in HD when available
 
@@ -165,6 +178,132 @@
   - Hotfixes installed only after the SHA-256 check
   - Send log: reachability check on paste.kodi.tv, user list addresses hidden
   - Code cleanup and many fixes
+      </news>
+      <news lang="it_IT">
+  v2.0.0~beta26
+  - Film e serie TV gratuiti: nuove fonti WeDo TV, Plex e ARTE
+  - Interfaccia a schermo intero: il riquadro di un titolo di WeDo TV, Plex o ARTE mostra le lingue dell'audio e dei sottotitoli
+  - Interfaccia a schermo intero: le frecce accanto alle fonti dicono quando ce ne sono altre
+  - Canali in diretta: nuova fonte Plex e correzioni ai canali di WeDo TV
+  - Alla prima apertura di una nuova versione una finestra mostra le novità
+  - Interfaccia a schermo intero: l'icona i della schermata iniziale apre le novità di tutte le versioni
+
+  v2.0.0~beta25
+  - Radio Saiuz TV: i canali funzionano di nuovo con il nuovo sito dell'emittente
+  - Film e serie TV gratuiti: nuova fonte Nexo TV, con film, documentari e serie
+
+  v2.0.0~beta24
+  - Android: film e serie di Rakuten TV sono richiesti come da un Android TV, per averli in HD quando c'è
+
+  v2.0.0~beta23
+  - Android: film e serie di Rakuten TV sono richiesti come da un dispositivo Android, per correggere la licenza rifiutata
+
+  v2.0.0~beta22
+  - Windows: durante un film in Chrome o Edge funzionano il volume e il muto di Kodi, e su e giù saltano come in Kodi
+  - Windows: la riproduzione nel browser è ora un modulo separato, Browser Player, installato con questo addon
+
+  v2.0.0~beta21
+  - Canali TV: digitando un numero nell'elenco dei canali si va a quel canale, o al successivo se non c'è
+
+  v2.0.0~beta20
+  - Canali TV: una lista mostra tutti i suoi canali, nel suo ordine; OK su una lista aperta porta ai canali, sinistra la chiude
+  - Canali TV: la scheda del canale e il pulsante Griglia non lampeggiano più mentre si scorrono liste e gruppi
+
+  v2.0.0~beta19
+  - Interfaccia a schermo intero: nuovo riquadro Canali TV, con le liste ufficiali, i loro gruppi e canali, e cosa è in onda
+  - Canali TV: la guida TV di un gruppo come griglia lungo le ore
+  - Canali TV: liste e gruppi sono in un pannello, aperto con sinistra, che lascia più spazio ai canali
+  - Windows: i film e gli episodi gratuiti di Rakuten TV si aprono in Chrome o Edge e si comandano col telecomando; un'opzione lo disattiva
+
+  v2.0.0~beta18
+  - Nuovo logo, senza la parola helper
+
+  v2.0.0~beta17
+  - Gestione liste: i gruppi di una lista si aprono dalla sua riga, e si possono selezionare o deselezionare tutti insieme
+  - Gestione liste: una lista rimasta senza gruppi viene tolta, invece di tornare completa; guardare i gruppi non aggiunge più la lista
+
+  v2.0.0~beta16
+  - Correzioni e miglioramenti
+
+  v2.0.0~beta15
+  - Nuova interfaccia a schermo intero, spenta all'inizio: si attiva nelle impostazioni
+  - Replay TV per giorno e canale, film e serie con le locandine, ricerca e preferiti
+
+  v2.0.0~beta14
+  - Correzioni e miglioramenti
+
+  v2.0.0~beta13
+  - Premendo "i" durante un film o un episodio si vede anche la locandina, per gli addon che usano i cataloghi di World Live TV 2
+  - Scegliere una lista non chiede più di attivare PVR Simple Client mentre World Live TV 2 lo sta riavviando
+
+  v2.0.0~beta12
+  - Premendo "i" durante un film o un episodio si vedono titolo e trama, per gli addon che usano i cataloghi di World Live TV 2
+
+  v2.0.0~beta11
+  - Aggiungendo un preferito, Favourites Manager propone la cartella adatta: canali in diretta, radio, film, serie TV o altro
+
+  v2.0.0~beta10
+  - Nuova voce Preferiti nel menu: i preferiti di World Live TV 2 in Favourites Manager, installato con questo addon
+  - Per aggiungere un preferito, usa "Aggiungi a Favourites Manager" nel menu contestuale di un canale, film, serie, episodio o cartella
+  - Liste TV interne: sempre nel menu (un'opzione le nasconde), con tutti i canali e senza il numero nel nome
+  - I preferiti di canali in diretta e radio continuano a funzionare quando cambia l'indirizzo del canale
+  - Una pagina o un canale non più disponibile mostra un messaggio
+  - Immagini di webcam, radio e nazioni
+
+  v2.0.0~beta9
+  - Liste canali: la scelta della lista si apre senza scaricare prima le copie offline
+  - Liste canali: le liste composte dall'utente sono disponibili anche quando il server è offline
+  - Lista di emergenza sempre pronta e rinnovata ogni giorno
+  - Scegliere una lista dopo uno scaricamento fallito riprova subito
+  - Le liste esterne (URL) e la loro importazione sono nascoste finché non vengono riviste
+  - I flussi con le intestazioni della licenza ma senza il suo indirizzo funzionano di nuovo
+  - Film e serie TV gratuiti: trama e immagine delle stagioni
+
+  v2.0.0~beta8
+  - Film e serie TV gratuiti: ricerca in tutte le fonti insieme
+  - Film e serie TV gratuiti: una serie con una sola stagione apre subito gli episodi
+  - I preferiti dei singoli episodi di Pluto TV, Rakuten TV e dei podcast di La7 vanno aggiunti di nuovo; quelli di film e serie funzionano ancora
+
+  v2.0.0~beta7
+  - Le richieste web si presentano come una versione attuale del browser (Chrome 159)
+  - Installazioni di sviluppo: ripristinato il debugger remoto
+
+  v2.0.0~beta6
+  - Account Mediaset Infinity: si collega con un codice o un QR nelle impostazioni, senza scrivere la password
+  - Film, serie TV e replay di Mediaset Infinity richiedono l'account collegato; i canali in diretta no
+  - Film e serie TV gratuiti: le categorie sono raggruppate in sezioni, con la ricerca in una categoria, in una sezione o in tutte le fonti
+
+  v2.0.0~beta5
+  - Replay TV: i programmi degli ultimi 7 giorni di La7 e La7 Cinema
+  - Film e serie TV gratuiti: nuova fonte La7, con film, programmi, documentari e podcast
+  - Impostazioni: si vedono solo le credenziali di RaiPlay, le altre non sono usate
+
+  v2.0.0~beta4
+  - Nuova voce Replay TV nel menu: i programmi degli ultimi 7 giorni dei canali Rai e Mediaset, per canale e giorno
+  - I programmi Rai che non richiedono l'account RaiPlay funzionano senza
+
+  v2.0.0~beta3
+  - Nuova voce nel menu con i film e le serie TV gratuiti di Pluto TV, Rakuten TV, Mediaset Infinity e RaiPlay
+  - Accesso a RaiPlay con l'account salvato nelle impostazioni, con un pulsante che lo verifica
+
+  v2.0.0~beta2
+  - Nome dell'addon World Live TV 2, per distinguerlo dall'addon 1.x
+
+  v2.0.0~beta1
+  - Nuovo id dell'addon plugin.video.wltv (era plugin.video.wltvhelper), nuova cartella dei dati
+  - Richiede Kodi 21 Omega o successivo, Kodi 22 Piers supportato
+  - Primo avvio con i dati predefiniti: impostazioni e liste della 1.x non vengono importate
+  - Nuove impostazioni; token, chiavi e credenziali nascosti in ogni riga del log
+  - Indirizzi plugin invariati: i collegamenti plugin.video.wltvhelper delle liste portano al nuovo id
+  - Corretti Skyline Webcams, Bike Channel e Gambero Rosso TV
+  - Emittenti riscritte su un client HTTP comune, con tempi massimi e controllo dei certificati
+  - Proprietà di inputstream.adaptive e licenze DRM per Kodi 21 e 22
+  - Informazioni dei video impostate con InfoTagVideo
+  - Guida TV e liste canali aggiornate a intervalli, con attese più lunghe quando il server limita le richieste
+  - IPTV Simple legge le liste WLTV e la guida TV da file locali, con copie offline
+  - Hotfix installati solo dopo il controllo SHA-256
+  - Invio del log: verifica che paste.kodi.tv risponda, indirizzi delle liste dell'utente nascosti
+  - Pulizia del codice e molte correzioni
       </news>
 
       <disclaimer></disclaimer>
